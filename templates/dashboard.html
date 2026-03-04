@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>SafePass Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#020617,#0f172a);
+color:white;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:#020617;
+border-bottom:1px solid #1e293b;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+color:#22c55e;
+}
+
+.nav-links a{
+margin-left:15px;
+padding:10px 16px;
+background:#1e293b;
+border-radius:6px;
+text-decoration:none;
+color:white;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+background:#22c55e;
+}
+
+.logout{
+background:#ef4444;
+}
+
+/* DASHBOARD */
+
+.container{
+width:90%;
+margin:auto;
+margin-top:40px;
+}
+
+.cards{
+display:flex;
+gap:20px;
+margin-bottom:30px;
+}
+
+.card{
+flex:1;
+background:#1e293b;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 15px rgba(0,0,0,0.4);
+text-align:center;
+}
+
+.card h3{
+margin:10px 0;
+color:#22c55e;
+}
+
+/* TABLE */
+
+.table-box{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:12px;
+border-bottom:1px solid #334155;
+text-align:center;
+}
+
+th{
+background:#22c55e;
+color:black;
+}
+
+.delete{
+background:#ef4444;
+padding:6px 12px;
+border-radius:5px;
+color:white;
+text-decoration:none;
+}
+
+.delete:hover{
+background:#dc2626;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="logo">
+🔐 SafePass
+</div>
+
+<div class="nav-links">
+
+<a href="/add">Add Password</a>
+<a href="/generate">Generate</a>
+<a href="/upload">Upload Media</a>
+<a href="/media">Media Vault</a>
+<a href="/logout" class="logout">Logout</a>
+
+</div>
+
+</div>
+
+
+<div class="container">
+
+<h2>Welcome {{name}}</h2>
+
+<!-- DASHBOARD CARDS -->
+
+<div class="cards">
+
+<div class="card">
+<h3>🔑 Password Vault</h3>
+<p>Securely store passwords</p>
+</div>
+
+<div class="card">
+<h3>📷 Media Vault</h3>
+<p>Secure photos & videos</p>
+</div>
+
+<div class="card">
+<h3>⚡ Generator</h3>
+<p>Strong password creator</p>
+</div>
+
+</div>
+
+
+<div class="table-box">
+
+<h3>Stored Passwords</h3>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Account</th>
+<th>Username</th>
+<th>Password</th>
+<th>URL</th>
+<th>Notes</th>
+<th>Action</th>
+</tr>
+
+{% for row in data %}
+
+<tr>
+
+<td>{{row[0]}}</td>
+<td>{{row[1]}}</td>
+<td>{{row[2]}}</td>
+<td>{{row[3]}}</td>
+<td>{{row[4]}}</td>
+<td>{{row[5]}}</td>
+
+<td>
+<a href="/delete/{{row[0]}}" class="delete">Delete</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+</html>
